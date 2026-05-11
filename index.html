@@ -3,369 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexora — Sign In</title>
+  <title>LPU — Student Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Inter', sans-serif; }
 
-    .input-field {
+    select, input[type="text"], input[type="password"] {
       width: 100%;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 11px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 9px 12px;
       font-size: 14px;
-      color: #0f172a;
+      color: #111827;
+      background: #fff;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input-field::placeholder { color: #94a3b8; }
-    .input-field:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
-
-    .tab-active   { color: #0f172a; border-bottom: 2px solid #6366f1; font-weight: 600; }
-    .tab-inactive { color: #94a3b8; border-bottom: 2px solid transparent; }
-
-    /* Loading bar */
-    @keyframes loadBar {
-      0%   { width: 0%; }
-      30%  { width: 45%; }
-      60%  { width: 72%; }
-      85%  { width: 88%; }
-      100% { width: 100%; }
+    select:focus, input:focus {
+      border-color: #c2410c;
+      box-shadow: 0 0 0 3px rgba(194,65,12,0.12);
     }
-    .load-bar { animation: loadBar 3s ease-in-out forwards; }
 
-    /* Meme pop-in */
-    @keyframes popIn {
-      0%   { transform: scale(0.75); opacity: 0; }
-      70%  { transform: scale(1.03); }
-      100% { transform: scale(1); opacity: 1; }
+    .btn-primary {
+      background: #c2410c;
+      color: white;
+      font-weight: 600;
+      padding: 10px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: none;
     }
-    .pop-in { animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .btn-primary:hover { background: #9a3412; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; }
-    }
+    /* Slideshow */
+    .slide { display: none; position: absolute; inset: 0; }
+    .slide.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; } to { opacity: 1; } }
+    .slide.active { animation: fadeSlide 0.8s ease; }
+
+    /* Loading dots */
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c2410c; animation: bounce 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,80%,100%{transform:translateY(0);opacity:.4} 40%{transform:translateY(-7px);opacity:1} }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; } }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 flex">
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
 
-  <!-- Left panel — branding (hidden on mobile) -->
-  <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-600 to-violet-700 flex-col justify-between p-12 relative overflow-hidden">
-    <!-- Background decoration -->
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
-      <div class="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-    </div>
+  <div class="bg-white rounded-lg shadow-xl overflow-hidden w-full max-w-5xl flex flex-col lg:flex-row min-h-[560px]">
 
-    <div class="relative">
-      <div class="flex items-center gap-2.5">
-        <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-        </svg>
-        <span class="text-white text-xl font-bold tracking-tight">Nexora</span>
+    <!-- Left: Image panel -->
+    <div class="relative lg:w-3/5 bg-gray-900 min-h-56 lg:min-h-0 overflow-hidden">
+      <!-- Slides -->
+      <div class="slide active absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80" alt="Campus" class="w-full h-full object-cover opacity-80" />
       </div>
-    </div>
-
-    <div class="relative space-y-6">
-      <div class="space-y-3">
-        <p class="text-indigo-200 text-sm font-medium uppercase tracking-widest">Trusted by 12,000+ teams</p>
-        <h1 class="text-white text-4xl font-bold leading-tight">
-          Manage your<br/>workflow smarter.
-        </h1>
-        <p class="text-indigo-200 text-base leading-relaxed max-w-sm">
-          Nexora brings your projects, team, and analytics into one unified platform — so you can focus on what matters.
-        </p>
+      <div class="slide absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80" alt="Library" class="w-full h-full object-cover opacity-80" />
+      </div>
+      <div class="slide absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80" alt="Students" class="w-full h-full object-cover opacity-80" />
       </div>
 
-      <!-- Testimonial -->
-      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 max-w-sm">
-        <p class="text-white text-sm leading-relaxed">
-          "Nexora cut our project delivery time by 40%. It's the only tool our entire team actually uses."
-        </p>
-        <div class="flex items-center gap-3 mt-4">
-          <div class="w-8 h-8 rounded-full bg-indigo-300 flex items-center justify-center text-indigo-800 text-xs font-bold">SR</div>
-          <div>
-            <p class="text-white text-sm font-semibold">Sarah Reynolds</p>
-            <p class="text-indigo-300 text-xs">VP of Engineering, Cloudbase</p>
-          </div>
+      <!-- Overlay gradient -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+      <!-- Bottom text -->
+      <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+        <h2 class="text-xl font-bold leading-snug">Empowering Minds,<br/>Shaping Futures</h2>
+        <p class="text-sm text-white/70 mt-1">LPU — Est. 1998</p>
+        <!-- Slide dots -->
+        <div class="flex gap-2 mt-3" id="slideDots">
+          <button onclick="goSlide(0)" class="w-2 h-2 rounded-full bg-white cursor-pointer transition-opacity" id="dot0"></button>
+          <button onclick="goSlide(1)" class="w-2 h-2 rounded-full bg-white/40 cursor-pointer transition-opacity" id="dot1"></button>
+          <button onclick="goSlide(2)" class="w-2 h-2 rounded-full bg-white/40 cursor-pointer transition-opacity" id="dot2"></button>
         </div>
       </div>
     </div>
 
-    <div class="relative flex items-center gap-6">
-      <div class="text-center">
-        <p class="text-white text-2xl font-bold">99.9%</p>
-        <p class="text-indigo-300 text-xs">Uptime SLA</p>
+    <!-- Right: Login form -->
+    <div class="lg:w-2/5 flex flex-col">
+      <!-- Header bar -->
+      <div class="bg-orange-700 px-6 py-4 flex items-center gap-3">
+        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-orange-700" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-white font-bold text-sm leading-tight">LPU</p>
+          <p class="text-orange-200 text-xs">Student Management System</p>
+        </div>
       </div>
-      <div class="w-px h-10 bg-white/20"></div>
-      <div class="text-center">
-        <p class="text-white text-2xl font-bold">SOC 2</p>
-        <p class="text-indigo-300 text-xs">Certified</p>
+
+      <!-- Form area -->
+      <div class="flex-1 px-8 py-7 flex flex-col justify-center" id="formArea">
+        <h3 class="text-gray-800 font-bold text-lg mb-1">Log In</h3>
+        <p class="text-gray-500 text-xs mb-6">Access your student portal</p>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Campus / Centre</label>
+            <select>
+              <option>Head Office</option>
+              <option>North Campus</option>
+              <option>South Campus</option>
+              <option>East Campus</option>
+              <option>West Campus</option>
+              <option>Online Centre</option>
+              <option>International — UAE</option>
+              <option>International — USA</option>
+              <option>International — UK</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Username / Registration No.</label>
+            <input type="text" required placeholder="e.g. 12345678" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Password</label>
+            <input type="password" required placeholder="••••••••" />
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="submit" class="btn-primary">Sign In</button>
+            <a href="#" class="text-xs text-orange-700 hover:text-orange-500 transition-colors duration-200">Forgot Password?</a>
+          </div>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-3">
+          <a href="#" class="flex items-center gap-1.5 text-xs text-gray-500 hover:text-orange-700 transition-colors duration-200 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            Student Email
+          </a>
+          <span class="text-gray-200">|</span>
+          <a href="#" class="flex items-center gap-1.5 text-xs text-gray-500 hover:text-orange-700 transition-colors duration-200 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+            </svg>
+            Help Desk
+          </a>
+        </div>
       </div>
-      <div class="w-px h-10 bg-white/20"></div>
-      <div class="text-center">
-        <p class="text-white text-2xl font-bold">GDPR</p>
-        <p class="text-indigo-300 text-xs">Compliant</p>
+
+      <div class="px-8 py-3 bg-gray-50 border-t border-gray-100">
+        <p class="text-xs text-gray-400 text-center">© 2026 LPU. All rights reserved.</p>
       </div>
     </div>
   </div>
 
-  <!-- Right panel — auth form -->
-  <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-10">
-    <div id="authCard" class="w-full max-w-md">
-
-      <!-- Mobile logo -->
-      <div class="flex items-center gap-2 mb-8 lg:hidden">
-        <svg class="w-7 h-7 text-indigo-600" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-        </svg>
-        <span class="text-slate-900 text-lg font-bold">Nexora</span>
-      </div>
-
-      <div class="mb-8">
-        <h2 class="text-2xl font-bold text-slate-900">Welcome back</h2>
-        <p class="text-slate-500 text-sm mt-1">Sign in to your workspace or create a new account.</p>
-      </div>
-
-      <!-- Tabs -->
-      <div class="flex gap-6 border-b border-slate-200 mb-8">
-        <button id="tabLogin" onclick="switchTab('login')"
-          class="pb-3 text-sm transition-colors duration-200 tab-active cursor-pointer">Sign In</button>
-        <button id="tabSignup" onclick="switchTab('signup')"
-          class="pb-3 text-sm transition-colors duration-200 tab-inactive cursor-pointer">Create Account</button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleSubmit(event)" class="space-y-5">
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5" for="loginEmail">Work email</label>
-          <input id="loginEmail" type="email" required placeholder="you@company.com" class="input-field" />
-        </div>
-        <div>
-          <div class="flex justify-between items-center mb-1.5">
-            <label class="text-sm font-medium text-slate-700" for="loginPass">Password</label>
-            <a href="#" class="text-xs text-indigo-600 hover:text-indigo-500 transition-colors duration-200">Forgot password?</a>
-          </div>
-          <input id="loginPass" type="password" required placeholder="••••••••" class="input-field" />
-        </div>
-        <div class="flex items-center gap-2">
-          <input type="checkbox" id="remember" class="rounded accent-indigo-600 cursor-pointer" />
-          <label for="remember" class="text-sm text-slate-600 cursor-pointer">Keep me signed in for 30 days</label>
-        </div>
-        <button type="submit"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl
-                 transition-colors duration-200 cursor-pointer text-sm shadow-sm mt-1">
-          Sign In to Nexora
-        </button>
-
-        <div class="relative flex items-center gap-3 py-1">
-          <div class="flex-1 h-px bg-slate-200"></div>
-          <span class="text-xs text-slate-400">or continue with</span>
-          <div class="flex-1 h-px bg-slate-200"></div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button"
-            class="flex items-center justify-center gap-2 border border-slate-200 rounded-xl py-2.5 text-sm text-slate-700
-                   hover:bg-slate-50 transition-colors duration-200 cursor-pointer font-medium">
-            <svg class="w-4 h-4" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            </svg>
-            Google
-          </button>
-          <button type="button"
-            class="flex items-center justify-center gap-2 border border-slate-200 rounded-xl py-2.5 text-sm text-slate-700
-                   hover:bg-slate-50 transition-colors duration-200 cursor-pointer font-medium">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            GitHub
-          </button>
-        </div>
-      </form>
-
-      <!-- Signup Form -->
-      <form id="signupForm" onsubmit="handleSubmit(event)" class="space-y-5 hidden">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1.5" for="firstName">First name</label>
-            <input id="firstName" type="text" required placeholder="Jane" class="input-field" />
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1.5" for="lastName">Last name</label>
-            <input id="lastName" type="text" required placeholder="Smith" class="input-field" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5" for="signupEmail">Work email</label>
-          <input id="signupEmail" type="email" required placeholder="you@company.com" class="input-field" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5" for="signupPass">Password</label>
-          <input id="signupPass" type="password" required placeholder="Min. 8 characters" class="input-field" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5" for="company">Company name</label>
-          <input id="company" type="text" required placeholder="Acme Corp" class="input-field" />
-        </div>
-        <button type="submit"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl
-                 transition-colors duration-200 cursor-pointer text-sm shadow-sm">
-          Create Free Account
-        </button>
-        <p class="text-xs text-slate-400 text-center leading-relaxed">
-          By creating an account you agree to our
-          <a href="#" class="text-indigo-600 hover:underline">Terms of Service</a> and
-          <a href="#" class="text-indigo-600 hover:underline">Privacy Policy</a>.
-        </p>
-      </form>
-
-    </div>
-  </div>
-
-  <!-- Loading Overlay -->
+  <!-- Loading overlay -->
   <div id="loadingOverlay" class="hidden fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center">
-    <div class="text-center space-y-5 w-full max-w-xs px-6">
-      <div class="w-10 h-10 border-2 border-slate-200 border-t-indigo-600 rounded-full animate-spin mx-auto"></div>
-      <div>
-        <p id="loadingMsg" class="text-slate-800 font-semibold text-base"></p>
-        <p class="text-slate-400 text-sm mt-1">This won't take long.</p>
+    <div class="text-center space-y-4">
+      <div class="flex gap-2 justify-center">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
-      <!-- Progress bar -->
-      <div class="w-full bg-slate-100 rounded-full h-1 overflow-hidden">
-        <div id="progressBar" class="h-1 bg-indigo-600 rounded-full load-bar w-0"></div>
-      </div>
+      <p id="loadingMsg" class="text-gray-700 font-semibold text-sm"></p>
     </div>
   </div>
 
-  <!-- Meme Reveal (styled as a "Welcome" modal) -->
-  <div id="memeScreen" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div id="memeCard" class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden" style="opacity:0">
-      <!-- Modal header -->
-      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-2 h-2 rounded-full bg-green-500"></div>
-          <span class="text-sm font-semibold text-slate-800">Authentication successful</span>
-        </div>
-        <span class="text-xs text-slate-400 bg-slate-100 px-2 py-1 rounded-full">nexora.io</span>
+  <!-- Meme modal -->
+  <div id="memeScreen" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="bg-orange-700 px-5 py-3 flex items-center justify-between">
+        <span class="text-white text-sm font-semibold">⚠ Portal Message</span>
+        <span class="text-orange-200 text-xs">lpu.edu.in</span>
       </div>
-
-      <!-- Meme content — looks like a "dashboard preview" -->
-      <div class="p-6 space-y-4">
-        <div>
-          <p class="text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-1">Your daily briefing</p>
-          <p id="memeCaption" class="text-slate-900 font-bold text-lg leading-snug"></p>
+      <div class="p-5 space-y-3">
+        <p class="text-xs font-semibold text-orange-700 uppercase tracking-widest">⚠ Urgent Notice</p>
+        <p id="memeCaption" class="text-gray-900 font-bold text-base leading-snug"></p>
+        <div class="rounded-lg overflow-hidden border border-gray-100">
+          <img id="memeImg" src="" alt="Notice" class="w-full object-contain max-h-60" />
         </div>
-        <div class="rounded-xl overflow-hidden border border-slate-100 bg-slate-50">
-          <img id="memeImg" src="" alt="Dashboard preview" class="w-full object-contain max-h-64" />
-        </div>
-        <p id="memeSub" class="text-slate-500 text-sm italic"></p>
+        <p id="memeSub" class="text-gray-400 text-xs italic"></p>
       </div>
-
-      <div class="px-6 pb-6 flex gap-3">
-        <button onclick="resetToLogin()"
-          class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl
-                 transition-colors duration-200 cursor-pointer text-sm">
-          Go to Dashboard
-        </button>
-        <button onclick="showNextMeme()"
-          class="px-4 border border-slate-200 hover:bg-slate-50 text-slate-600 font-medium py-2.5 rounded-xl
-                 transition-colors duration-200 cursor-pointer text-sm">
-          Next
-        </button>
+      <div class="px-5 pb-5 flex gap-2">
+        <button onclick="resetLogin()" class="btn-primary flex-1 text-center">Go to Dashboard</button>
+        <button onclick="nextMeme()" class="flex-1 border border-gray-200 rounded-md text-sm text-gray-600 hover:bg-gray-50 transition-colors duration-200 cursor-pointer py-2 font-medium">Next</button>
       </div>
     </div>
   </div>
 
   <script>
-    const memes = [
-      { caption: "Fuuuuuuuccccckkkkk Youuu", img: "https://t4.ftcdn.net/jpg/04/54/43/45/240_F_454434506_O8ZQvA6AGeHkpwsq9DqoRezHnf3txmnD.jpg", sub: "Fuck you bitch" },
-      { caption: "Lauda lena mera", img: "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeTNxdHJhNnk0dXdoa3MzNmloODAxa3c5bWhodHA0eDA5OXRjZGJ3ayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/gH2hoKDJTA0J7Gj8xE/giphy.webp", sub: "One does not simply... ship on time." },
-      { caption: "Your pipeline ran successfully.", img: "https://i.imgflip.com/4t0m5.jpg", sub: "This is fine. Everything is fine." },
-      { caption: "Aur Bhosdke", img: "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2p5dnN3MmlwZDllczI1eHUxMGN4M2hoOGsyaHUxOWJxdHZsYWJxayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CRYjTeHTf91eg/200.webp", sub: "It's not much, but it's honest work." },
-      { caption: "You are a Randi...", img: "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHNxaWRyNzV0eGd5OXZ5eGRzM2s5NnJvdzh0eHlpYnBha3drbTlxdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/hWvD6jkHumgt4ZtaD6/giphy.webp", sub: "The backend team is watching." },
-    ];
-    let memeIndex = 0;
+    // Slideshow
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = [document.getElementById('dot0'), document.getElementById('dot1'), document.getElementById('dot2')];
 
-    const loadingMessages = [
-      "Verifying credentials…",
-      "Syncing your workspace…",
-      "Loading your projects…",
-      "Fetching team data…",
-      "Almost there…",
-    ];
-
-    function switchTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
-      document.getElementById('tabLogin').className = `pb-3 text-sm transition-colors duration-200 cursor-pointer ${isLogin ? 'tab-active' : 'tab-inactive'}`;
-      document.getElementById('tabSignup').className = `pb-3 text-sm transition-colors duration-200 cursor-pointer ${isLogin ? 'tab-inactive' : 'tab-active'}`;
+    function goSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.replace('bg-white', 'bg-white/40');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.replace('bg-white/40', 'bg-white');
     }
+    setInterval(() => goSlide((currentSlide + 1) % slides.length), 4000);
 
-    function handleSubmit(e) {
+    // Memes
+    const memes = [
+      { caption: "Your attendance is below 75%. She knows.", img: "https://pornmate.com/wp-content/small-videos/ed1e748fe542.webm", sub: "Annabelle has been informed." },
+      { caption: "Assignment submitted. The Nun is pleased.", img: "https://media.tenor.com/Ry0DRGMeRXkAAAAC/the-nun-valak.gif", sub: "Valak is watching your grades." },
+      { caption: "Exam in 3 days. Sleep is no longer an option.", img: "https://media.tenor.com/s3NaOFGGF3IAAAAC/conjuring-the-conjuring.gif", sub: "Something is behind you. It's your syllabus." },
+      { caption: "Fee due tomorrow. There is no escape.", img: "https://media.tenor.com/BHbFBQGDcZsAAAAC/it-pennywise.gif", sub: "We all pay down here." },
+      { caption: "Result declared. You passed. It wasn't supposed to happen.", img: "https://media.tenor.com/oB4a3kHoSXAAAAAC/the-shining-here-s-johnny.gif", sub: "Here's your marksheet." },
+    ];
+    let memeIdx = 0;
+
+    const loadMsgs = ["Verifying credentials…", "Fetching your records…", "Loading portal data…", "Syncing attendance…", "Almost done…"];
+
+    function handleLogin(e) {
       e.preventDefault();
       const overlay = document.getElementById('loadingOverlay');
       const msg = document.getElementById('loadingMsg');
-      const bar = document.getElementById('progressBar');
-
-      // Reset bar animation
-      bar.classList.remove('load-bar');
-      void bar.offsetWidth; // reflow
-      bar.classList.add('load-bar');
-
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
-
       let i = 0;
-      msg.textContent = loadingMessages[0];
-      const interval = setInterval(() => {
-        i = Math.min(i + 1, loadingMessages.length - 1);
-        msg.textContent = loadingMessages[i];
-      }, 650);
-
+      msg.textContent = loadMsgs[0];
+      const iv = setInterval(() => { msg.textContent = loadMsgs[Math.min(++i, loadMsgs.length - 1)]; }, 650);
       setTimeout(() => {
-        clearInterval(interval);
+        clearInterval(iv);
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
-        memeIndex = Math.floor(Math.random() * memes.length);
-        renderMeme();
+        memeIdx = Math.floor(Math.random() * memes.length);
+        showMeme();
       }, 3200);
     }
 
-    function renderMeme() {
-      const m = memes[memeIndex % memes.length];
+    function showMeme() {
+      const m = memes[memeIdx % memes.length];
       document.getElementById('memeCaption').textContent = m.caption;
       document.getElementById('memeImg').src = m.img;
       document.getElementById('memeSub').textContent = m.sub;
-
-      const screen = document.getElementById('memeScreen');
-      const card = document.getElementById('memeCard');
-      screen.classList.remove('hidden');
-      screen.classList.add('flex');
-      card.style.opacity = '0';
-      card.style.transform = 'scale(0.9)';
-      card.style.transition = 'none';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          card.style.transition = 'opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1)';
-          card.style.opacity = '1';
-          card.style.transform = 'scale(1)';
-        });
-      });
+      document.getElementById('memeScreen').classList.remove('hidden');
+      document.getElementById('memeScreen').classList.add('flex');
     }
 
-    function showNextMeme() {
-      memeIndex++;
-      renderMeme();
-    }
+    function nextMeme() { memeIdx++; showMeme(); }
 
-    function resetToLogin() {
+    function resetLogin() {
       document.getElementById('memeScreen').classList.add('hidden');
       document.getElementById('memeScreen').classList.remove('flex');
       document.querySelectorAll('form').forEach(f => f.reset());
